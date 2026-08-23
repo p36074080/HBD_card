@@ -2,7 +2,7 @@
    Network-first so deploys/edits show immediately when online,
    with cache fallback for offline use. */
 
-const CACHE_NAME = 'gfc-v12';
+const CACHE_NAME = 'gfc-v13';
 const ASSETS = [
   './index.html',
   './admin.html',
