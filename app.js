@@ -185,7 +185,16 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      if (reg && reg.update) { try { reg.update(); } catch (e) {} }
+    }).catch(() => {});
+    // 新版 Service Worker 接管時自動重載一次 → 不會再卡在舊版
+    let swReloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swReloaded) return;
+      swReloaded = true;
+      window.location.reload();
+    });
   }
 
   setupPullToRefresh();
