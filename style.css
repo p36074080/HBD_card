@@ -86,7 +86,12 @@ html, body {
 #page-container::-webkit-scrollbar { display: none; }
 
 /* ── Bottom Nav ── */
+/* 直接釘在視窗最底（不靠 app-shell 高度），iPhone PWA 才會穩定貼齊 */
 #bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
   width: 100%;
   max-width: 480px;
   background: rgba(11,11,12,0.92);
@@ -98,9 +103,11 @@ html, body {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  flex-shrink: 0;          /* 不被壓縮，穩定貼齊底部 */
   z-index: 100;
 }
+
+/* 有導覽列時，內容底部留白避免被蓋住（導覽列高約 58px + 安全區）*/
+#page-container.with-nav { padding-bottom: calc(64px + var(--safe-bottom)); }
 
 #bottom-nav.hidden { display: none; }
 

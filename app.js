@@ -157,9 +157,11 @@ function handleRoute() {
 
   if (holderNavPages.includes(route)) {
     nav.classList.remove('hidden');
+    container.classList.add('with-nav');   // 內容底部留出固定導覽列的空間
     renderBottomNav(nav, route);
   } else {
     nav.classList.add('hidden');
+    container.classList.remove('with-nav');
   }
 
   container.scrollTop = 0;
