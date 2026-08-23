@@ -198,35 +198,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   setupPullToRefresh();
-  showViewportDebug();   // TODO 暫時偵錯，定位後移除
 });
-
-// ── 暫時偵錯：顯示視窗高度相關數值（診斷 PWA 底部間距用，之後移除）──
-function showViewportDebug() {
-  const probe = document.createElement('div');
-  probe.style.cssText = 'position:fixed;bottom:0;left:0;width:0;height:env(safe-area-inset-bottom,0px);pointer-events:none;';
-  document.body.appendChild(probe);
-  const el = document.createElement('div');
-  el.id = 'vp-debug';
-  el.style.cssText = 'position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 44px);z-index:99999;background:rgba(0,0,0,0.88);color:#5f5;font:12px/1.5 ui-monospace,monospace;padding:8px 10px;border:1px solid #5f5;border-radius:8px;white-space:pre;pointer-events:none;text-align:left;';
-  document.body.appendChild(el);
-  const upd = () => {
-    const nav = document.getElementById('bottom-nav');
-    const r = nav ? nav.getBoundingClientRect() : { bottom: 0, height: 0 };
-    const vv = window.visualViewport || {};
-    el.textContent =
-      'innerH=' + window.innerHeight + '  screenH=' + window.screen.height + '\n' +
-      'vvH=' + Math.round(vv.height || 0) + '  docClientH=' + document.documentElement.clientHeight + '\n' +
-      'safeTop=' + Math.round((function(){var p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:env(safe-area-inset-top,0px);width:0';document.body.appendChild(p);var h=p.getBoundingClientRect().height;p.remove();return h;})()) +
-      '  safeBottom=' + Math.round(probe.getBoundingClientRect().height) + '\n' +
-      'standalone=' + (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) + '\n' +
-      'navBottom=' + Math.round(r.bottom) + '  navH=' + Math.round(r.height) + '  gapBelow=' + (window.innerHeight - Math.round(r.bottom));
-  };
-  upd();
-  window.addEventListener('resize', upd);
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', upd);
-  setInterval(upd, 1000);
-}
 
 // ── 下拉重新載入（首頁等主頁面）──────────────
 function setupPullToRefresh() {
